@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The repeated value one at indices one and two yields a single set element. The index zero term is excluded from membership.",
+      "clause": "positive-fibonacci-gap-set",
+      "conclusion": "A gap belongs to the set precisely when it is Nat.fib of some index at least one. Both color branches use this same gap set.",
+      "definitions": "The frozen recurrence with zero and one as seeds is the standard Nat.fib sequence used in Lean. The paper names its positive-index value set after (1) on page 2.",
+      "dependencies": "Membership uses Mathlib Nat.fib and ordinary set notation. Sequence normalization or a different indexing convention is unnecessary.",
+      "hypotheses": "The bound on the index excludes the zero term. Positive-index Fibonacci values are positive, so the set fits the gap domain in Definition 14.",
+      "nonvacuity": "The natural index one exhibits the positive gap one, which witnesses that the specified gap set is nonempty.",
+      "quantifiers": "The index is existential for each candidate gap. Lean binds a natural index subject to one being at most that index.",
+      "scope_and_credit": "This identifies the gap set named by Landman, Robertson and Robertson in Question 3. The separate even-Fibonacci gap set of Question 5 has its own scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Lean function value at zero is unrestricted and unused by positive witnesses. If either label is unused, the other color has arbitrary lengths with gap one.",
+      "clause": "admissible-two-colorings",
+      "conclusion": "The consequent must hold for every admissible coloring of the full positive integers. All terms used as color arguments are positive.",
+      "definitions": "Each coloring of positive integers into the two labels extends to a total natural-valued function by choosing any value at zero. Restricting an admissible Lean function recovers the coloring.",
+      "dependencies": "The correspondence needs only restriction and extension of functions and the natural-number bounds on colors.",
+      "hypotheses": "The range hypothesis applies at every positive argument, and substitution of two for r restricts its value to one or two. It imposes no surjectivity condition.",
+      "nonvacuity": "The constant-one and constant-two maps both satisfy the range condition, so the universal quantifier has admissible instances.",
+      "quantifiers": "The coloring is universally quantified before the range condition and before the choice of a color branch.",
+      "scope_and_credit": "Definition 14 on page 6 uses the literal labels one through r. Question 3 specializes to two labels on the positive integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length one has no consecutive pair, and the explicit gap condition is satisfiable using one. At length zero one can take start and gap both one with no indexed terms to check.",
+      "clause": "color-one-arithmetic-progressions",
+      "conclusion": "The first branch supplies a color-one F-arithmetic progression at every positive length, as in Definition 14.",
+      "definitions": "The formula x + i * d gives the successive terms with one starting point and one common difference. The set argument is the color-one class in SuperAccessible.",
+      "dependencies": "The arithmetic progression helper requires only natural addition and multiplication, the gap set, and color-class membership.",
+      "hypotheses": "The start is at least one and the gap belongs to the positive Fibonacci set. Thus each indexed term is positive and only a Fibonacci common difference is allowed.",
+      "nonvacuity": "For the constant-one coloring, start and common difference both one exhibit a progression at every length, so the branch represents an actual unbounded family.",
+      "quantifiers": "For each length in the first branch the progression witnesses are existential. All indices below that length must satisfy the same membership test.",
+      "scope_and_credit": "Definition 1 supplies the gap-restricted arithmetic progression and Definition 14 assigns it to color one. This is the first alternative of Question 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length one the adjacency condition is vacuous and the first term must have the designated color. At length zero any sequence with positive first value suffices.",
+      "clause": "color-two-difference-sequences",
+      "conclusion": "The second branch supplies an increasing color-two F-difference sequence at every positive length. There is no common-difference condition.",
+      "definitions": "The witness restricts to k terms, with pointwise strict increase on adjacent pairs. Each adjacent difference is tested separately for Fibonacci membership.",
+      "dependencies": "The helper uses a natural-indexed function, strict inequalities and subtraction. A finite witness can be extended past its last term without affecting any premise.",
+      "hypotheses": "The first term is at least one and adjacent strict increase forces every relevant term to be positive. The strict inequality also makes natural subtraction agree with the positive difference.",
+      "nonvacuity": "For the constant-two coloring the sequence x i = 1 + i works at every length because every adjacent difference is the gap one.",
+      "quantifiers": "For each length the witness is a sequence. Adjacent comparisons run over i with i + 1 below k, and color membership runs over every i below k.",
+      "scope_and_credit": "The paper defines difference sequences on pages 1 and 2 and assigns them to a color other than one in Definition 14. With two colors that label is exactly two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrary lengths give witnesses at each prescribed positive length by truncating longer witnesses. The extra Lean zero case is automatic for this nonempty gap set.",
+      "clause": "fixed-alternatives-and-complete-target",
+      "conclusion": "The positive proposition asserts that for each coloring at least one fixed color branch has every length. A counterexample coloring to both branches refutes the entire proposition.",
+      "definitions": "At r equal to two the inequalities select j equal to two. The target then instantiates SuperAccessible with two and the positive Fibonacci gap set.",
+      "dependencies": "The combined Lean declaration uses the four local definitions over Mathlib. The TrureTuring result is a separately cited proof-side dependency at its pinned revision.",
+      "hypotheses": "The only quantified input is the coloring subject to its positive-domain range condition. The known accessibility and non-largeness statements are background facts in Question 3.",
+      "nonvacuity": "Both constant colorings are admissible and give a full branch with gap one. Nonconstant admissible colorings are also included in the universal statement.",
+      "quantifiers": "The outer universal over colorings contains a disjunction of whole all-length assertions. In the second branch the one label j is selected before the universal over lengths.",
+      "scope_and_credit": "This is the full specific Question 3 posed by the three paper authors. Remark 32 leaves it open in the paper, and the pinned TrureTuring declaration supplies the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "868340a9a43a2271c3b9afaedfe3e65f5fbc6aa21f8e076f31a8f27f52b30b72",
+  "repository": "lean4human/L4H-20261210-112101-E0CB-FibonacciSuperAccessibility",
+  "reviewer_operation": "site-review-iy3zET3VPfdn8OVguOR28j3_QuXHcM8e6-We1F45mbU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 3 on author PDF page 16 is the positive assertion defined by Definition 14 on page 6 at two colors and the positive Fibonacci gap set named on page 2. The clauses cover the positive gap set, all colorings and their exact range, progression and difference-sequence witnesses, and the order of the disjunction and all-length quantifiers. Remark 32 and Table 2 record finite evidence, with the question still open in the source. The fixed TrureTuring declaration provides a later refutation as a solution to this same target.",
+  "source_digest": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660",
+  "target_id": "proposition"
+}
