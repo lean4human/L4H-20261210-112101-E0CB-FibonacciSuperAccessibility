@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-112101-E0CB-FibonacciSuperAccessibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is the set $F$ of positive Fibonacci numbers $2$-super-accessible? In other words, does every coloring $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$ satisfy at least one of the following two alternatives?\n\n1. For every positive integer $k$, color $1$ contains a $k$-term arithmetic progression whose common difference belongs to $F$.\n2. For every positive integer $k$, color $2$ contains a strictly increasing sequence of $k$ positive integers whose successive differences all belong to $F$.",
+          "title": "Are the Fibonacci numbers 2-super-accessible?",
+          "value": "This asks where the Fibonacci gap set falls between 2-accessibility and 2-largeness, two properties already distinguished for this set."
+        },
+        "zh": {
+          "statement": "正斐波那契数构成的集合 $F$ 是否 $2$-超可达？也就是说，任给染色 $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$，以下两项中是否至少有一项成立？\n\n1. 对每个正整数 $k$，颜色 $1$ 中都有一个 $k$ 项等差数列，其公差属于 $F$。\n2. 对每个正整数 $k$，颜色 $2$ 中都有一个由 $k$ 个正整数组成的严格递增数列，其相邻项之差均属于 $F$。",
+          "title": "斐波那契数集是否 2-超可达？",
+          "value": "已知用斐波那契数作间距时，数集 2-可达但并非 2-大。本题询问它是否具有介于两者之间的 2-超可达性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bruce M. Landman",
+          "Aaron Robertson",
+          "Quinn Robertson"
+        ],
+        "locator": "Section 5, Question 3, p. 16 of the author-hosted PDF, “Is the set of Fibonacci numbers 2-super-accessible?”",
+        "path": "README.md",
+        "prior_credit": "The paper cites known 2-accessibility and failure of 2-largeness for the Fibonacci set. Its Remark 32 and Table 2 give limited finite evidence on super-accessibility. The cited TrureTuring declaration gives a full formal refutation of 2-super-accessibility.",
+        "revision": "8bb34ec38105b8dfaf0b752814193582b0bfddfd",
+        "sha256": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660"
+      },
+      "state": "preparing",
+      "target_digest": "f75fbaeb0e185bb74521253b1a64aa6e2b7666ec7e85a0fd1dcbcda9bbb44ddb"
+    }
+  }
 }
