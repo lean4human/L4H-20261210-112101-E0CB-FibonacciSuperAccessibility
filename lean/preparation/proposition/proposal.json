@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F=\\{F_n:n\\ge 1\\}$, where $F_0=0$, $F_1=1$ and $F_{n+2}=F_{n+1}+F_n$ for $n\\ge 0$.",
+      "id": "positive-fibonacci-gap-set",
+      "lean_fragment": "def FibonacciSuperAccessibilityTarget.fibSet : Set ℕ := {d | ∃ n, 1 ≤ n ∧ d = Nat.fib n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does every coloring $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$ satisfy at least one of the following two alternatives?",
+      "id": "admissible-two-colorings",
+      "lean_fragment": "    (∀ k, FibonacciSuperAccessibilityTarget.HasAP S {n | c n = 1} k) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every positive integer $k$, color $1$ contains a $k$-term arithmetic progression whose common difference belongs to $F$.",
+      "id": "color-one-arithmetic-progressions",
+      "lean_fragment": "def FibonacciSuperAccessibilityTarget.HasAP (S A : Set ℕ) (k : ℕ) : Prop := ∃ x d, 1 ≤ x ∧ d ∈ S ∧ ∀ i < k, x + i * d ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every positive integer $k$, color $2$ contains a strictly increasing sequence of $k$ positive integers whose successive differences all belong to $F$.",
+      "id": "color-two-difference-sequences",
+      "lean_fragment": "def FibonacciSuperAccessibilityTarget.HasDiffSeq (S A : Set ℕ) (k : ℕ) : Prop :=\n  ∃ x : ℕ → ℕ, 1 ≤ x 0 ∧\n    (∀ i, i + 1 < k → x i < x (i + 1) ∧ x (i + 1) - x i ∈ S) ∧ ∀ i < k, x i ∈ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the set $F$ of positive Fibonacci numbers $2$-super-accessible? In other words, does every coloring $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$ satisfy at least one of the following two alternatives?\n\n1. For every positive integer $k$, color $1$ contains a $k$-term arithmetic progression whose common difference belongs to $F$.\n2. For every positive integer $k$, color $2$ contains a strictly increasing sequence of $k$ positive integers whose successive differences all belong to $F$.",
+      "id": "fixed-alternatives-and-complete-target",
+      "lean_fragment": "  ∀ c : ℕ → ℕ, (∀ n, 1 ≤ n → 1 ≤ c n ∧ c n ≤ r) →\n    (∀ k, FibonacciSuperAccessibilityTarget.HasAP S {n | c n = 1} k) ∨\n      ∃ j, 2 ≤ j ∧ j ≤ r ∧ ∀ k, FibonacciSuperAccessibilityTarget.HasDiffSeq S {n | c n = j} k\n\ndef wishpool_target_prop : Prop :=\n  FibonacciSuperAccessibilityTarget.SuperAccessible 2 FibonacciSuperAccessibilityTarget.fibSet",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8bb34ec38105b8dfaf0b752814193582b0bfddfd",
+  "reading": {
+    "en": {
+      "contribution": "The target translates Definition 14 for the positive Fibonacci gap set and two colors. It fixes the disjunction outside the length quantifiers, with progressions in color one and difference sequences in color two.",
+      "credit": "Bruce M. Landman, Aaron Robertson and Quinn Robertson formulate Question 3 in their 2023 paper. Remark 32 records it open there. TrureTuring supplies the later formal refutation in its pinned FibonacciSuperAccessibility.result.",
+      "motivation": "The paper places super-accessibility between largeness and accessibility. The positive Fibonacci set is two-accessible and fails two-largeness, making it a concrete test of the intermediate property.",
+      "statement": "Is the set $F$ of positive Fibonacci numbers $2$-super-accessible? In other words, does every coloring $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$ satisfy at least one of the following two alternatives?\n\n1. For every positive integer $k$, color $1$ contains a $k$-term arithmetic progression whose common difference belongs to $F$.\n2. For every positive integer $k$, color $2$ contains a strictly increasing sequence of $k$ positive integers whose successive differences all belong to $F$.",
+      "title": "Are the Fibonacci numbers 2-super-accessible?"
+    },
+    "zh": {
+      "contribution": "把定义 14 专门用于正斐波那契数间距和两种颜色。析取位于长度全称量词之外，颜色 1 对应等差数列，颜色 2 对应差分数列。",
+      "credit": "Bruce M. Landman、Aaron Robertson 与 Quinn Robertson 在 2023 年论文中提出第 3 问，备注 32 记载当时尚未解决。后来的形式化否证归于 TrureTuring 的固定声明 FibonacciSuperAccessibility.result。",
+      "motivation": "原文把超可达性置于大性与可达性之间。正斐波那契数集已知是 2-可达的，同时缺少 2-大性，因此适合检验中间性质。",
+      "statement": "正斐波那契数构成的集合 $F$ 是否 $2$-超可达？也就是说，任给染色 $c:\\mathbb{Z}_{>0}\\to\\{1,2\\}$，以下两项中是否至少有一项成立？\n\n1. 对每个正整数 $k$，颜色 $1$ 中都有一个 $k$ 项等差数列，其公差属于 $F$。\n2. 对每个正整数 $k$，颜色 $2$ 中都有一个由 $k$ 个正整数组成的严格递增数列，其相邻项之差均属于 $F$。",
+      "title": "斐波那契数集是否 2-超可达？"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-112101-E0CB-FibonacciSuperAccessibility",
+  "review_scope": {
+    "boundary_cases": "At k = 0 the AP helper can take x = d = 1 with vacuous membership and the difference helper can take the constant witness x = 1. At k = 1 both helpers still require a positive starting point in the appropriate color. There is no adjacency to check, and the AP gap can be one.",
+    "correspondence": {
+      "conclusion": "The positive claim asserts that each admissible coloring has color-one progressions of every length or color-two increasing difference sequences of every length.",
+      "correspondence": "Restriction to positive inputs is inverse to extending a paper coloring up to the irrelevant value at zero. Truncation identifies arbitrary lengths with all positive lengths, and the Lean zero case has automatic witnesses.",
+      "definitions": "Page 2 names the positive-index Fibonacci set. Definition 1 and the difference-sequence description on pages 1–2 fix the single common gap and the successive gap conditions.",
+      "hypotheses": "Every map on positive integers with values among labels one and two is allowed. The target uses positive starts, positive Fibonacci gaps, and the relevant color memberships.",
+      "reviewer": "site-review-iy3zET3VPfdn8OVguOR28j3_QuXHcM8e6-We1F45mbU",
+      "scope": "Only Section 5, Question 3 is registered here. Question 4 on the accessibility degree, Question 5 on even Fibonacci gaps, and Question 10 on growth of mixed Ramsey numbers have separate source coordinates.",
+      "source_statement": "Author PDF page 16, Section 5, Question 3 asks whether the Fibonacci numbers are 2-super-accessible. Definition 14 on page 6 supplies the exact positive proposition."
+    },
+    "dependencies": "The positive Lean target imports Mathlib and uses Nat.fib, sets, and natural-number arithmetic. The separately proposed solution imports the pinned TrureTuring module and uses its refutation of the definitionally corresponding claim.",
+    "domains": "Objects are positive integers in the paper and naturals with explicit positivity where needed in Lean. The gap set is Nat.fib at indices at least one, and the coloring takes the two indicated labels at every positive input.",
+    "nonvacuity": "Gap one is in the positive Fibonacci set. Each constant admissible coloring realizes its appropriate branch by taking consecutive positive integers. The universal remains over all admissible colorings.",
+    "preparer": "site-publication-8bb34ec38105b8dfaf0b752814193582b0bfddfd",
+    "reviewer": "site-review-iy3zET3VPfdn8OVguOR28j3_QuXHcM8e6-We1F45mbU",
+    "source_sha256": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660",
+    "target_digest": "f75fbaeb0e185bb74521253b1a64aa6e2b7666ec7e85a0fd1dcbcda9bbb44ddb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bruce M. Landman",
+      "Aaron Robertson",
+      "Quinn Robertson"
+    ],
+    "locator": "Section 5, Question 3, p. 16 of the author-hosted PDF, “Is the set of Fibonacci numbers 2-super-accessible?”",
+    "path": "README.md",
+    "prior_credit": "The paper cites known 2-accessibility and failure of 2-largeness for the Fibonacci set. Its Remark 32 and Table 2 give limited finite evidence on super-accessibility. The cited TrureTuring declaration gives a full formal refutation of 2-super-accessibility.",
+    "revision": "8bb34ec38105b8dfaf0b752814193582b0bfddfd",
+    "sha256": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660"
+  },
+  "source_digest": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660",
+  "sources": {
+    "README.md": {
+      "sha256": "4fcd800795ea74ee88237351c723cc229495935d597dcc60dfbbcc57ffe92660"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef FibonacciSuperAccessibilityTarget.fibSet : Set ℕ := {d | ∃ n, 1 ≤ n ∧ d = Nat.fib n}\ndef FibonacciSuperAccessibilityTarget.HasAP (S A : Set ℕ) (k : ℕ) : Prop := ∃ x d, 1 ≤ x ∧ d ∈ S ∧ ∀ i < k, x + i * d ∈ A\ndef FibonacciSuperAccessibilityTarget.HasDiffSeq (S A : Set ℕ) (k : ℕ) : Prop :=\n  ∃ x : ℕ → ℕ, 1 ≤ x 0 ∧\n    (∀ i, i + 1 < k → x i < x (i + 1) ∧ x (i + 1) - x i ∈ S) ∧ ∀ i < k, x i ∈ A\ndef FibonacciSuperAccessibilityTarget.SuperAccessible (r : ℕ) (S : Set ℕ) : Prop :=\n  ∀ c : ℕ → ℕ, (∀ n, 1 ≤ n → 1 ≤ c n ∧ c n ≤ r) →\n    (∀ k, FibonacciSuperAccessibilityTarget.HasAP S {n | c n = 1} k) ∨\n      ∃ j, 2 ≤ j ∧ j ≤ r ∧ ∀ k, FibonacciSuperAccessibilityTarget.HasDiffSeq S {n | c n = j} k\n\ndef wishpool_target_prop : Prop :=\n  FibonacciSuperAccessibilityTarget.SuperAccessible 2 FibonacciSuperAccessibilityTarget.fibSet\n",
+    "state": "preparing",
+    "target_digest": "f75fbaeb0e185bb74521253b1a64aa6e2b7666ec7e85a0fd1dcbcda9bbb44ddb"
+  },
+  "target_id": "proposition"
+}
